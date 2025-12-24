@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Christmas Fireplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a0f0a;
+            --mantle: #8b4513;
+            --mantle-dark: #6d3510;
+            --fire-orange: #ff6b35;
+            --fire-yellow: #ffd23f;
+            --fire-red: #ff4757;
+            --gold: #d4af37;
+            --green: #2d6a4f;
+            --red: #c1121f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(to bottom, #0f0c1a, #2b1b12);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            perspective: 1200px;
+        }
+
+        /* Subtle snowfall */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2em;
+            pointer-events: none;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Fireplace container */
+        .fireplace-container {
+            width: 90vw;
+            max-width: 900px;
+            margin-bottom: 5vh;
+            position: relative;
+            filter: drop-shadow(0 0 40px rgba(0,0,0,0.6));
+        }
+
+        /* Mantle */
+        .mantle {
+            height: 80px;
+            background: linear-gradient(to bottom, var(--mantle), var(--mantle-dark));
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.4);
+        }
+
+        .garland {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: repeating-linear-gradient(90deg, var(--green) 0 20px, transparent 20px 40px);
+            opacity: 0.9;
+            box-shadow: 0 0 15px var(--green);
+            animation: glow 4s ease-in-out infinite alternate;
+        }
+
+        .lights {
+            position: absolute;
+            top: 25px;
+            left: 5%;
+            right: 5%;
+            height: 10px;
+            background: repeating-linear-gradient(90deg, 
+                #ff0000 0 15px, #00ff00 15px 30px, #ffff00 30px 45px, #0000ff 45px 60px);
+            border-radius: 50%;
+            box-shadow: 0 0 20px 5px var(--gold);
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 15px var(--green); }
+            to { box-shadow: 0 0 30px var(--green); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Fireplace body */
+        .fireplace {
+            height: 400px;
+            background: #2c1810;
+            border: 20px solid #3d2817;
+            border-top: none;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        /* Fire flames */
+        .fire {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 250px;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            height: 180px;
+            background: linear-gradient(to top, var(--fire-red), var(--fire-orange), var(--fire-yellow), transparent);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.9;
+            animation: flicker 3s infinite;
+        }
+
+        .flame:nth-child(1) { left: 20px; animation-delay: 0s; transform: scale(1); }
+        .flame:nth-child(2) { left: 70px; animation-delay: 0.5s; transform: scale(1.2); }
+        .flame:nth-child(3) { left: 110px; animation-delay: 1s; transform: scale(0.9); }
+        .flame:nth-child(4) { left: 50px; animation-delay: 1.5s; transform: scale(1.1); }
+
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.9; }
+            50% { transform: scaleY(1.3) translateY(-20px); opacity: 1; }
+        }
+
+        /* Logs */
+        .logs {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 40px;
+            background: #4a2c1a;
+            border-radius: 20px;
+            box-shadow: inset 0 10px 15px #2c1810;
+        }
+
+        .logs::before, .logs::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            background: #5d3a24;
+            border-radius: 50%;
+            bottom: -10px;
+        }
+
+        .logs::before { left: 30px; }
+        .logs::after { right: 30px; }
+
+        /* Stockings */
+        .stockings {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            max-width: 700px;
+        }
+
+        .stocking {
+            width: 80px;
+            height: 140px;
+            background: linear-gradient(to bottom, var(--red), #a1121f);
+            border-radius: 40px 40px 15px 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: swing 6s infinite ease-in-out;
+            transform-origin: top center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .stocking:hover {
+            transform: translateY(-15px) !important;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+        }
+
+        .stocking:nth-child(1) { animation-delay: 0s; }
+        .stocking:nth-child(2) { animation-delay: 1s; background: linear-gradient(to bottom, #2d6a4f, #1e4a36); }
+        .stocking:nth-child(3) { animation-delay: 2s; }
+        .stocking:nth-child(4) { animation-delay: 3s; background: linear-gradient(to bottom, #2d6a4f, #1e4a36); }
+        .stocking:nth-child(5) { animation-delay: 4s; }
+
+        .stocking::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 15px;
+            width: 50px;
+            height: 40px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
+        }
+
+        .stocking::after {
+            content: '';
+            position: absolute;
+            top: -35px;
+            left: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fdf6e3"/><rect x="5" y="5" width="90" height="90" fill="none" stroke="%23e8d5b9" stroke-width="1" opacity="0.5"/></svg>');
+            background-color: #fdf6e3;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .card h2 {
+            font-family: 'Great+Vibes', cursive;
+            font-size: 3rem;
+            color: var(--red);
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a2c1a;
+            text-align: center;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: #888;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            background: rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--gold);
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: sparkleAnim 2s infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .fireplace {
+                height: 300px;
+            }
+            .stockings {
+                width: 95%;
+            }
+            .stocking {
+                width: 60px;
+                height: 110px;
+            }
+            .card {
+                padding: 30px;
+            }
+            .card h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes -->
+    <div id="snowflakes"></div>
+
+    <div class="fireplace-container">
+        <div class="mantle">
+            <div class="garland"></div>
+            <div class="lights"></div>
+        </div>
+        <div class="fireplace">
+            <div class="logs"></div>
+            <div class="fire">
+                <div class="flame"></div>
+                <div class="flame"></div>
+                <div class="flame"></div>
+                <div class="flame"></div>
+            </div>
+        </div>
+        <div class="stockings">
+            <div class="stocking" data-id="1"></div>
+            <div class="stocking" data-id="2"></div>
+            <div class="stocking" data-id="3"></div>
+            <div class="stocking" data-id="4"></div>
+            <div class="stocking" data-id="5"></div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="card" id="card">
+            <div class="close" id="close">&times;</div>
+            <div id="card-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create snowflakes
+        const snowContainer = document.getElementById('snowflakes');
+        const snowflakes = '❄✻❅❆';
+        
+        function createSnowflake() {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            flake.style.opacity = Math.random() * 0.5 + 0.3;
+            flake.style.fontSize = (Math.random() * 0.8 + 0.8) + 'em';
+            snowContainer.appendChild(flake);
+
+            setTimeout(() => {
+                flake.remove();
+            }, 16000);
+        }
+
+        setInterval(createSnowflake, 300);
+
+        // Modal handling
+        const modal = document.getElementById('modal');
+        const card = document.getElementById('card');
+        const cardContent = document.getElementById('card-content');
+        const closeBtn = document.getElementById('close');
+
+        const gifts = {
+            1: {
+                title: "Merry Christmas!",
+                content: "1 Skin Annette"
+            },
+            2: {
+                title: "A Special Surprise",
+                content: "1 Skin Butterfly"
+            },
+            3: {
+                title: "For the New Year",
+                content: "Oolong bubble tea"
+            },
+            4: {
+                title: "A Little Holiday Cheer",
+                content: "Tiramisu"
+            },
+            5: {
+                title: "Your Special Gift",
+                content: "A thing that you really want to eat? A hamburger?? =))"
+            }
+        };
+
+        document.querySelectorAll('.stocking').forEach(stocking => {
+            stocking.addEventListener('click', () => {
+                const id = stocking.dataset.id;
+                const gift = gifts[id];
+
+                cardContent.innerHTML = `
+                    <h2>${gift.title}</h2>
+                    <p>${gift.content}</p>
+                `;
+
+                // Add sparkles for stocking 5
+                if (id === '5') {
+                    for (let i = 0; i < 15; i++) {
+                        setTimeout(() => {
+                            const sparkle = document.createElement('div');
+                            sparkle.classList.add('sparkle');
+                            sparkle.textContent = '✨';
+                            sparkle.style.left = Math.random() * 100 + '%';
+                            sparkle.style.top = Math.random() * 100 + '%';
+                            sparkle.style.animationDelay = Math.random() * 2 + 's';
+                            card.appendChild(sparkle);
+                            setTimeout(() => sparkle.remove(), 2000);
+                        }, i * 200);
+                    }
+                }
+
+                modal.classList.add('active');
+                setTimeout(() => card.classList.add('active'), 50);
+            });
+        });
+
+        function closeModal() {
+            card.classList.remove('active');
+            setTimeout(() => {
+                modal.classList.remove('active');
+                cardContent.innerHTML = '';
+                document.querySelectorAll('.sparkle').forEach(s => s.remove());
+            }, 500);
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Prevent modal close when clicking inside card
+        card.addEventListener('click', (e) => e.stopPropagation());
+    </script>
+</body>
+</html>
